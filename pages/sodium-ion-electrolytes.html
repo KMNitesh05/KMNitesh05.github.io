@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sodium-ion electrolyte structure and MLIP benchmarks | Nitesh Kumar</title>
+  <meta name="description" content="Nitesh Kumar and collaborators tested sodium-ion electrolyte simulations against X-ray scattering and measured densities. Explore the study and reuse 25 benchmark structures.">
+  <style>
+    :root { color-scheme: light; font-family: "Source Sans 3", system-ui, sans-serif; color: #162d32; background: #fbfaf6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main, nav, footer { width: min(45rem, 90%); margin-inline: auto; }
+    nav, footer { padding: 1.2rem 0; }
+    nav { border-bottom: 1px solid #cbd4cd; }
+    h1, h2 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.12; }
+    h1 { font-size: clamp(2.15rem, 6vw, 3.7rem); margin: 2.4rem 0 1rem; }
+    h2 { font-size: 1.65rem; margin: 2rem 0 .55rem; }
+    p, li { font-size: 1.05rem; line-height: 1.65; }
+    ul { padding-left: 1.2rem; }
+    li { margin: .55rem 0; }
+    a { color: #005b55; text-underline-offset: .17em; }
+    a:focus-visible { outline: 3px solid #a95813; outline-offset: 3px; }
+    .byline { color: #425952; }
+    footer { margin-top: 2.5rem; border-top: 1px solid #cbd4cd; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Site"><a href="https://kmnitesh05.github.io/">Nitesh Kumar · Research home</a></nav>
+  <main>
+    <article>
+      <h1>Can a molecular simulation recover the structure of a sodium-ion electrolyte?</h1>
+      <p class="byline">Nitesh Kumar · Materials Sciences Division, Lawrence Berkeley National Laboratory</p>
+      <p>Several different arrangements of ions and solvent molecules can give a liquid the same density. How can we tell whether a simulation puts the right atoms next to each other? In our study, we tested that prediction against X-ray scattering measurements from the Advanced Photon Source at Argonne.</p>
+      <h2>What the X-rays tell us</h2>
+      <p>For each simulated electrolyte, we calculated the scattering pattern its atoms would produce. We could then compare its peaks and oscillations with the measured pattern. Across the sodium salts tested in glyme solvents, the OMol25-trained UMA model gave the closest match among the models we compared. It also captured trends in density, although its predicted densities averaged about 8.5% above experiment.</p>
+      <h2>Why the solvent matters</h2>
+      <p>Consider sodium hexafluorophosphate dissolved in two related ethers. In diglyme, solvent oxygen atoms can wrap tightly around a sodium ion and leave little room for the anion. In tetraglyme, the solvent can adopt a more open arrangement that lets the anion approach. The simulations help explain how changing the solvent alters which species meet in the first coordination shell.</p>
+      <h2>Try the density benchmark</h2>
+      <p>The public dataset contains 25 equilibrated configurations in ASE-readable extended XYZ format, along with measured densities at 298.2 K. To test a new interatomic potential, start from a supplied configuration, equilibrate at the corresponding conditions, and compare the average simulated density with the experimental entry for that composition. The paper gives a separate structural test using X-ray scattering.</p>
+      <ul>
+        <li><a href="https://github.com/KMNitesh05/sodium-ion-battery-electrolyte-dataset">Download the structures and experimental density table</a></li>
+        <li><a href="https://doi.org/10.1021/acs.jpclett.6c01037">Read the peer-reviewed study in The Journal of Physical Chemistry Letters</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13455099/">Open full text</a></li>
+        <li><a href="https://www.aps.anl.gov/APS-Science-Highlight/2026-10-26/x-rays-validate-machine-learning-predictions-of-battery">Read the Advanced Photon Source science highlight</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer><a href="https://profiles.lbl.gov/512168-nitesh-kumar">Berkeley Lab profile</a> · <a href="https://orcid.org/0000-0003-3322-8450">ORCID</a></footer>
+</body>
+</html>
