@@ -6,37 +6,46 @@
   <title>Sodium-ion electrolyte structure and MLIP benchmarks | Nitesh Kumar</title>
   <meta name="description" content="Nitesh Kumar and collaborators tested sodium-ion electrolyte simulations against X-ray scattering and measured densities. Explore the study and reuse 25 benchmark structures.">
   <style>
-    :root { color-scheme: light; font-family: "Source Sans 3", system-ui, sans-serif; color: #162d32; background: #fbfaf6; }
+    :root { color-scheme: light; }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    main, nav, footer { width: min(45rem, 90%); margin-inline: auto; }
-    nav, footer { padding: 1.2rem 0; }
-    nav { border-bottom: 1px solid #cbd4cd; }
-    h1, h2 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.12; }
-    h1 { font-size: clamp(2.15rem, 6vw, 3.7rem); margin: 2.4rem 0 1rem; }
-    h2 { font-size: 1.65rem; margin: 2rem 0 .55rem; }
-    p, li { font-size: 1.05rem; line-height: 1.65; }
-    ul { padding-left: 1.2rem; }
-    li { margin: .55rem 0; }
-    a { color: #005b55; text-underline-offset: .17em; }
-    a:focus-visible { outline: 3px solid #a95813; outline-offset: 3px; }
-    .byline { color: #425952; }
-    footer { margin-top: 2.5rem; border-top: 1px solid #cbd4cd; }
+    body { margin: 0; background: white; color: #171717; font: 1rem/1.5 Arial, sans-serif; }
+    main, footer { max-width: 840px; margin: auto; padding: 0 24px; }
+    nav { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.3rem; padding: .7rem 1rem; background: #004d99; }
+    nav a { color: white; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    a { color: #064e93; text-underline-offset: 2px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    h1, h2 { color: #004d99; line-height: 1.22; }
+    h1 { margin: 2rem 0 .4rem; font-size: 1.9rem; }
+    h2 { margin: 1.6rem 0 .4rem; font-size: 1.4rem; }
+    p { margin: .5rem 0 1rem; }
+    .byline { margin-bottom: 1.5rem; }
+    ul { padding-left: 1.3rem; }
+    li { margin: .35rem 0; }
+    footer { padding-block: 1rem; margin-top: 1.5rem; border-top: 1px solid #d4d4d4; }
+    @media (max-width: 520px) { main, footer { padding-inline: 16px; } nav { gap: .3rem 1rem; } }
   </style>
 </head>
 <body>
-  <nav aria-label="Site"><a href="https://kmnitesh05.github.io/">Nitesh Kumar · Research home</a></nav>
+  <nav aria-label="Main navigation">
+    <a href="https://kmnitesh05.github.io/">Home</a>
+    <a href="https://kmnitesh05.github.io/#research">Research</a>
+    <a href="https://kmnitesh05.github.io/#publications">Publications</a>
+    <a href="https://kmnitesh05.github.io/#software">Software</a>
+    <a href="https://kmnitesh05.github.io/#science-illustration">Science illustration</a>
+    <a href="https://kmnitesh05.github.io/#news">News</a>
+  </nav>
   <main>
     <article>
-      <h1>Can a molecular simulation recover the structure of a sodium-ion electrolyte?</h1>
+      <h1>Sodium-ion electrolyte structure from simulations and X-ray scattering</h1>
       <p class="byline">Nitesh Kumar · Materials Sciences Division, Lawrence Berkeley National Laboratory</p>
-      <p>Several different arrangements of ions and solvent molecules can give a liquid the same density. How can we tell whether a simulation puts the right atoms next to each other? In our study, we tested that prediction against X-ray scattering measurements from the Advanced Photon Source at Argonne.</p>
-      <h2>What the X-rays tell us</h2>
-      <p>For each simulated electrolyte, we calculated the scattering pattern its atoms would produce. We could then compare its peaks and oscillations with the measured pattern. Across the sodium salts tested in glyme solvents, the OMol25-trained UMA model gave the closest match among the models we compared. It also captured trends in density, although its predicted densities averaged about 8.5% above experiment.</p>
-      <h2>Why the solvent matters</h2>
-      <p>Consider sodium hexafluorophosphate dissolved in two related ethers. In diglyme, solvent oxygen atoms can wrap tightly around a sodium ion and leave little room for the anion. In tetraglyme, the solvent can adopt a more open arrangement that lets the anion approach. The simulations help explain how changing the solvent alters which species meet in the first coordination shell.</p>
-      <h2>Try the density benchmark</h2>
-      <p>The public dataset contains 25 equilibrated configurations in ASE-readable extended XYZ format, along with measured densities at 298.2 K. To test a new interatomic potential, start from a supplied configuration, equilibrate at the corresponding conditions, and compare the average simulated density with the experimental entry for that composition. The paper gives a separate structural test using X-ray scattering.</p>
+      <p>In this paper, my colleagues and I asked how well a machine learning potential could predict the arrangement of ions and solvent molecules in a sodium-ion battery electrolyte. Density was a useful first check, but two liquids can have similar densities and quite different local structures. That led us to compare our simulations with X-ray measurements from the Advanced Photon Source at Argonne.</p>
+      <h2>Comparison with experiment</h2>
+      <p>We calculated an X-ray scattering pattern from each simulation and compared it with the measured one. For the sodium salts we tested in glyme solvents, UMA trained on OMol25 reproduced the scattering patterns most closely among the models we tested. Its densities followed the experimental trends, though they were about 8.5% too high on average.</p>
+      <h2>How diglyme and tetraglyme coordinate sodium</h2>
+      <p>One example is NaPF<sub>6</sub> dissolved in diglyme or tetraglyme. In our simulations, the oxygen atoms of diglyme wrap closely around Na<sup>+</sup>, leaving little room for PF<sub>6</sub><sup>−</sup>. Tetraglyme can take a more open shape, allowing the anion into the sodium ion’s first coordination shell.</p>
+      <h2>Structures and density data</h2>
+      <p>We shared 25 equilibrated configurations in extended XYZ format, which you can read with ASE. The accompanying table gives the experimental density at 298.2 K for each composition. To test another potential, start with the corresponding structure, equilibrate it under the same conditions, and compare your average density with the value in the table.</p>
       <ul>
         <li><a href="https://github.com/KMNitesh05/sodium-ion-battery-electrolyte-dataset">Download the structures and experimental density table</a></li>
         <li><a href="https://doi.org/10.1021/acs.jpclett.6c01037">Read the peer-reviewed study in The Journal of Physical Chemistry Letters</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13455099/">Open full text</a></li>
